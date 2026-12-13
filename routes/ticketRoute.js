@@ -4,7 +4,7 @@ const ticketController = require('../controllers/ticketController')
 
 router.get('/', ticketController.getAllTickets)
 
-router.get('/:email', ticketController.emailSender)
+router.post('/:id', ticketController.emailSender)
 
 router.post('/', ticketController.createTicket)
 
