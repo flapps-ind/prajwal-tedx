@@ -14,18 +14,34 @@
         <div class="ticket">
             <h2>Chocolate</h2>
             <h3>$10</h3>
-            <button id="choc">Buy</button>
+            <button data-rate="$10" data-flavour="Chocolate">Buy</button>
         </div>
         <div class="ticket">
             <h2>Vanilla</h2>
             <h3>$5</h3>
-            <button id="van">Buy</button>
+            <button data-rate="$5" data-flavour="Vanilla">Buy</button>
         </div>
         <div class="ticket">
             <h2>Strawberry</h2>
             <h3>$20</h3>
-            <button id="str">Buy</button>
+            <button data-rate="$20" data-flavour="Strawberry">Buy</button>
         </div>
+
+        <dialog id="email-dialog">
+            <form id="email-form" method="dialog">
+                <h3>Enter your email</h3>
+                <p>We will send your ticket details to this address.</p>
+                <input type="email"
+                        id="user-email"
+                        placeholder="your@example.com"
+                        required
+                />
+                <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end;">
+                    <button type="button" id="cancel-btn">Cancel</button>
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+        </dialog>
         
     </main>
     <script src="script.js"></script>

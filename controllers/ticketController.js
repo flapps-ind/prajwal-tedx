@@ -29,13 +29,8 @@ const deleteTicket = (req, res) =>{
 }
 
 const emailSender = (req, res) =>{
-    const email = req.body.email
-    const purchasedTicket = getTicketById(req.params.id)
-    if (!purchasedTicket) {
-        return res.status(404).json({ error: `Ticket with ID ${req.params.id} not found` });
-    }
-    const ticketTile = purchasedTicket.title;
-    const ticketRate = purchasedTicket.rate;
+    const {email, title, rate} = req.body
+   
     const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
@@ -48,7 +43,7 @@ const emailSender = (req, res) =>{
         from: 'mahfooz.mq@gmail.com',
         to: email,
         subject: 'purchased ticket',
-        text: `You bought a ${ticketTile} for ${ticketRate}`
+        text: `You bought a ${title} for ${rate}`
     }
 
     transporter.sendMail(mailOption, function(error, info){
