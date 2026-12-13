@@ -1,3 +1,4 @@
+const nodemailer = require('nodemailer')
 const tickets = []
 let id = 1
 
@@ -22,8 +23,37 @@ const deleteTicket = (req, res) =>{
     res.status(200).json(deletedTicket)
 }
 
+const emailSender = (req, res) =>{
+    const email = req.params?.email
+    const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+            user: 'mahfooz.mq@gmail.com',
+            pass: process.env.EMAIL_PASS
+        }
+    })
+
+    const mailOption = {
+        from: 'mahfooz.mq@gmail.com',
+        to: email,
+        subject: 'test',
+        text: 'test'
+    }
+
+    transporter.sendMail(mailOption, function(error, info){
+        if(error){
+            console.log(error)
+            return res.status(500).send('Failed to send email: ' + error.message)
+        } else {
+            console.log('Email sent: ' + info.response)
+            return res.status(200).send('Email sent successfully')
+        }
+    })
+}
+
 module.exports = {
     createTicket,
     getAllTickets,
-    deleteTicket
+    deleteTicket,
+    emailSender
 }
