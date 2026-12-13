@@ -13,11 +13,17 @@ const createTicket = (req, res) =>{
 }
 
 const getAllTickets = (req, res) =>{
-    return tickets
+    res.status(200).json(tickets)
 }
 
 const deleteTicket = (req, res) =>{
     const index = tickets.findIndex(ticket=> ticket.id === Number(req.params.id))
     const deletedTicket = tickets.splice(index, 1)
     res.status(200).json(deletedTicket)
+}
+
+module.exports = {
+    createTicket,
+    getAllTickets,
+    deleteTicket
 }
